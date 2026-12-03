@@ -1,0 +1,11 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ajedrez
+  namespace: ajedrez
+spec:
+  podSelector: {matchLabels: {app: ajedrez}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports: [{port: 8080, protocol: TCP}]
+  egress: []     # la app no necesita salida de red

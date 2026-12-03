@@ -1,0 +1,10 @@
+# Opcional: persistir los pesos aprendidos. Con ReadWriteOnce usa replicas: 1 (y quita el HPA),
+# o un StorageClass ReadWriteMany (NFS, CephFS, EFS…) para varias réplicas.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ajedrez-data
+  namespace: ajedrez
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}

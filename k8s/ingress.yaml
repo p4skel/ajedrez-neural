@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ajedrez
+  namespace: ajedrez
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "30"
+    # cert-manager.io/cluster-issuer: letsencrypt    # descomenta para TLS automático
+spec:
+  ingressClassName: nginx
+  # tls: [{hosts: [ajedrez.example.com], secretName: ajedrez-tls}]
+  rules:
+    - host: ajedrez.example.com        # cambia por tu dominio
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: ajedrez, port: {name: http}}}}

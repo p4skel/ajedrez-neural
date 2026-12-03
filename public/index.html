@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajedrez Neural</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <h1>♞ Ajedrez <span>Neural</span> <small>¡Ya voy en la versión 2!</small></h1>
+  <div id="netbadge" title="Red de valor del agente">red: …</div>
+</header>
+<main>
+  <section class="boardcol">
+    <div class="player top"><span id="topName">Agente</span><span id="topCaps" class="caps"></span></div>
+    <div id="boardwrap"><div id="board" aria-label="Tablero de ajedrez"></div><div id="evalbar" title="Probabilidad de victoria estimada por el agente"><div id="evalfill"></div></div></div>
+    <div class="player bottom"><span id="botName">Tú</span><span id="botCaps" class="caps"></span></div>
+    <div id="status" role="status">Cargando…</div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>Partida</h2>
+      <label>Oponente (modelo)
+        <select id="model"></select>
+      </label>
+      <p id="modelDesc" class="hint"></p>
+      <label>Nivel: <b id="levelVal">3</b>
+        <input id="level" type="range" min="1" max="5" value="3">
+      </label>
+      <label>Juegas con
+        <select id="color"><option value="w">Blancas</option><option value="b">Negras</option><option value="r">Aleatorio</option></select>
+      </label>
+      <div class="btns">
+        <button id="newBtn" class="primary">Nueva partida</button>
+        <button id="undoBtn">Deshacer</button>
+        <button id="hintBtn">Pista</button>
+        <button id="flipBtn">Girar</button>
+        <button id="resignBtn">Abandonar</button>
+        <button id="pgnBtn">Copiar PGN</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Mente del agente</h2>
+      <div id="think" class="hint">Aún no ha movido.</div>
+      <dl id="insight"></dl>
+      <div id="profile"></div>
+      <canvas id="nn" width="320" height="86" aria-label="Activaciones de la red"></canvas>
+      <div id="top"></div>
+    </div>
+
+    <div class="card">
+      <h2>Jugadas</h2>
+      <ol id="moves"></ol>
+    </div>
+
+    <div class="card">
+      <h2>Aprendizaje</h2>
+      <div id="learn" class="hint"></div>
+      <div class="btns">
+        <button id="trainBtn">Entrenar con autojuego (10)</button>
+      </div>
+      <div id="trainStatus" class="hint"></div>
+      <details><summary>Tabla del bandido (estilo → modelo)</summary><div id="bandit"></div></details>
+    </div>
+  </aside>
+</main>
+
+<footer id="deploy" class="hint"></footer>
+<dialog id="promo"><p>Corona a:</p><div id="promoBtns"></div></dialog>
+<dialog id="over"><h3 id="overTitle"></h3><p id="overMsg"></p><form method="dialog"><button class="primary">Cerrar</button></form></dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

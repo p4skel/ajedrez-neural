@@ -1,0 +1,10 @@
+node_modules
+data
+k8s
+.git
+*.md
+evidencias
+entrega
+deploy-aws
+*.pdf
+*.zip

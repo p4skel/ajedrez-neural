@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ajedrez
+  namespace: ajedrez
+spec:
+  selector: {app: ajedrez}
+  ports: [{name: http, port: 80, targetPort: http}]

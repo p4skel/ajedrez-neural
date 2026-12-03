@@ -1,0 +1,17 @@
+{
+  "name": "ajedrez-neural",
+  "version": "1.0.0",
+  "description": "Ajedrez web con agentes de IA (redes neuronales, alfa-beta, MCTS, adaptativo)",
+  "type": "module",
+  "main": "src/server/server.js",
+  "scripts": {
+    "start": "node src/server/server.js",
+    "train": "node scripts/train.js",
+    "test": "node scripts/selftest.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "chess.js": "1.0.0",
+    "express": "4.21.2"
+  }
+}

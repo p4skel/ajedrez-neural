@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ajedrez-config
+  namespace: ajedrez
+data:
+  WORKERS: "2"            # hilos de búsqueda por pod (ajusta a los CPU solicitados)
+  MAX_THINK_MS: "8000"    # tope de tiempo de pensamiento por jugada
+  LEARNING_ENABLED: "true"
+  TRAIN_ENABLED: "false"  # el autojuego se habilita solo con ADMIN_TOKEN (ver secret)
